@@ -48,10 +48,25 @@ export class TaggedCache {
   }
 
   /**
-   * @template T
+   * Read a value. On a miss: undefined.
+   * Name the type you expect: `await Cache.get<Course>('course:101')`.
+   * @template [T=unknown]
+   * @overload
    * @param {string} key
-   * @param {T} [defaultValue]
-   * @returns {Promise<unknown | T>}
+   * @returns {Promise<T | undefined>}
+   */
+  /**
+   * Read a value. On a miss: defaultValue.
+   * @template T
+   * @overload
+   * @param {string} key
+   * @param {T} defaultValue
+   * @returns {Promise<T>}
+   */
+  /**
+   * @param {string} key
+   * @param {unknown} [defaultValue]
+   * @returns {Promise<unknown>}
    */
   async get(key, defaultValue) {
     return this.#cache[INTERNAL].get(this.#scope, this.#scope.key(key), defaultValue);
@@ -82,6 +97,7 @@ export class TaggedCache {
    * @param {number|null|undefined} ttl
    * @param {() => T | Promise<T>} callback
    * @param {{ requireLock?: boolean }} [options]
+   * @returns {Promise<T>}
    */
   async remember(key, ttl, callback, options = {}) {
     const internal = this.#cache[INTERNAL];

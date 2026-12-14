@@ -42,6 +42,11 @@ jobs:
       - name: Unit tests
         run: npm run test:unit
 
+      # Builds types/ from the JSDoc and compiles test/types/usage.ts against it
+      # the way a TypeScript service imports the package.
+      - name: Type tests
+        run: npm run test:types
+
       - name: Integration tests
         run: npm run test:integration
 

@@ -4,12 +4,17 @@
   "description": "Redis cache for Node.js inspired by Laravel: remember() with stampede protection, cache tags, failure policies. Built on node-redis for AWS ElastiCache.",
   "type": "module",
   "main": "./src/index.js",
+  "types": "./types/index.d.ts",
   "exports": {
-    ".": "./src/index.js",
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
     "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "types",
     "README.md",
     ".env.example"
   ],
@@ -17,9 +22,12 @@
     "node": ">=22"
   },
   "scripts": {
+    "build:types": "node -e \"require('node:fs').rmSync('types',{recursive:true,force:true})\" && tsc -p tsconfig.types.json",
+    "prepack": "npm run build:types",
     "test": "vitest run",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
+    "test:types": "npm run build:types && tsc -p test/types/tsconfig.json",
     "test:watch": "vitest",
     "redis:up": "docker compose up -d --wait",
     "redis:down": "docker compose down",
@@ -51,7 +59,9 @@
     "redis": "^6.4.0"
   },
   "devDependencies": {
+    "@types/node": "^22.20.8",
     "express": "^5.3.0",
+    "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   }
 }

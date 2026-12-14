@@ -36,6 +36,7 @@ npm run redis:up
 npm test                  # unit + integration
 npm run test:unit         # unit only, no Redis needed
 npm run test:integration
+npm run test:types        # type definitions, as a TypeScript service sees them
 npm run test:watch        # re-run on change
 
 # 4. When you are done
@@ -60,6 +61,9 @@ npm run redis:down
 ### Code guidelines
 
 - Plain JavaScript (ES modules) with JSDoc types. Match the style of the surrounding code.
+- The JSDoc **is** the published TypeScript types: `npm run build:types` generates `types/`
+  from it. When you change a public signature, update its JSDoc and `test/types/usage.ts`,
+  and run `npm run test:types`.
 - Anything that must be atomic in Redis goes in a Lua script in `src/scripts/`. Pass every key
   a script touches in `KEYS` where possible, and document `KEYS`/`ARGV` at the top of the script.
 - Only `src/drivers/RedisDriver.js` talks to Redis directly.

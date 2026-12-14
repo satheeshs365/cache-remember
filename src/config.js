@@ -41,7 +41,7 @@ import { CacheValidationError } from './errors/CacheError.js';
  * @property {boolean} tenantTag           CACHE_TENANT_TAG, default true: tenant entries also carry the
  *                                          tag "tenant:<id>", so Cache.forTenant(id).flush() can drop them
  * @property {Logger|null} logger          default console; null disables logging (events still fire)
- * @property {import('redis').RedisClientType} [client]  use an existing client instead of creating one
+ * @property {import('redis').RedisClientType<any, any, any, any, any>} [client]  use an existing client instead of creating one
  */
 
 /**
