@@ -567,6 +567,31 @@ npm run redis:up
 REDIS_PORT=6390 REDIS_TLS=false CACHE_PREFIX=lms-example: npm run example
 ```
 
+## Releasing
+
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the unit and integration tests on
+Node 22 and 24 for every push to `main` and every pull request.
+
+Releases are automated with [release-please](https://github.com/googleapis/release-please)
+([.github/workflows/release.yml](.github/workflows/release.yml)). It reads
+[Conventional Commit](https://www.conventionalcommits.org/) messages:
+
+| Commit message | Release (while the version is 0.x) |
+|---|---|
+| `fix: release the lock on timeout` | patch: 0.1.0 → 0.1.1 |
+| `feat: add Cache.many()` | minor: 0.1.0 → 0.2.0 |
+| `feat!: rename forTenant()`, or a `BREAKING CHANGE:` footer | minor: 0.1.0 → 0.2.0 (major once at 1.0.0) |
+| `docs:`, `test:`, `ci:`, `chore:`, `refactor:` | no release |
+
+On each push to `main`, release-please opens or updates a **release pull request** that bumps
+`package.json` and writes `CHANGELOG.md`. Nothing is published until you **merge that pull request**.
+Then it tags `vX.Y.Z`, creates a GitHub release, runs the full test suite and publishes to npm
+with [provenance](https://docs.npmjs.com/generating-provenance-statements) through npm trusted
+publishing (no token). Pre-release versions are published under the `next` dist-tag.
+
+If you squash-merge pull requests, the pull request title becomes the commit message, so write
+the title as a Conventional Commit.
+
 ## Project layout
 
 ```text
