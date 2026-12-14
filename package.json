@@ -1,0 +1,57 @@
+{
+  "name": "cache-remember",
+  "version": "0.1.0",
+  "description": "Redis cache for Node.js inspired by Laravel: remember() with stampede protection, cache tags, failure policies. Built on node-redis for AWS ElastiCache.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:watch": "vitest",
+    "redis:up": "docker compose up -d --wait",
+    "redis:down": "docker compose down",
+    "example": "node examples/express-app.js"
+  },
+  "keywords": [
+    "redis",
+    "cache",
+    "elasticache",
+    "laravel",
+    "remember",
+    "cache-tags",
+    "stampede"
+  ],
+  "author": "Satheesh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/satheeshs365/cache-remember.git"
+  },
+  "bugs": {
+    "url": "https://github.com/satheeshs365/cache-remember/issues"
+  },
+  "homepage": "https://github.com/satheeshs365/cache-remember#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "redis": "^6.4.0"
+  },
+  "devDependencies": {
+    "express": "^5.3.0",
+    "vitest": "^5.1.2"
+  }
+}
