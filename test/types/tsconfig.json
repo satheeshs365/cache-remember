@@ -1,0 +1,16 @@
+{
+  // Compiles usage.ts the way a TypeScript service would consume the package:
+  // `import ... from 'cache-remember'` resolves through package.json "exports"
+  // to the generated types/ (run `npm run test:types`).
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2022",
+    "lib": ["es2023"],
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false
+  },
+  "files": ["usage.ts"]
+}

@@ -37,6 +37,30 @@ npm install cache-remember
 
 Its only runtime dependency is `redis`.
 
+### TypeScript
+
+Type definitions are included; no `@types` package is needed. Values are typed from your callback,
+and events from their names:
+
+```ts
+import { Cache, type CacheConfig } from 'cache-remember';
+
+const course = await Cache.remember('course:101', 300, () => Course.findByPk(101));
+//    ^? the callback's return type
+
+const cached = await Cache.get<CourseDto>('course:101');   // CourseDto | undefined
+
+Cache.on('lock:timeout', ({ key, waitedMs }) => logger.warn({ key, waitedMs }));
+```
+
+Cached values go through JSON (see [Basic cache operations](#5-basic-cache-operations)), so
+type them as the plain data you cache: a `Date` field comes back as a string. `remember()`
+and `get<T>()` do not check this for you.
+
+The package is an ES module. TypeScript projects should use `"moduleResolution": "nodenext"`
+(or `"bundler"`). With `nodenext`, CommonJS projects can import it too, on Node 22.12 or later;
+with `node16`, they cannot.
+
 ## 2. Environment configuration
 
 Configuration comes from environment variables, read on the **first cache operation**

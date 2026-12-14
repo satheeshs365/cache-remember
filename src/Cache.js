@@ -93,11 +93,27 @@ export class CacheManager {
   }
 
   /**
-   * Subscribe to an instrumentation event (see the list above), or "*" for all.
-   * Listener errors are caught and logged; they never break cache calls.
-   * @param {string} event
-   * @param {Function} listener  (payload) => void, or (event, payload) => void for "*"
+   * Subscribe to an instrumentation event. Listener errors are caught and
+   * logged; they never break cache calls.
+   *   Cache.on('lock:timeout', ({ key, waitedMs }) => ...)
+   * @template {import('./types.js').CacheEventName} E
+   * @overload
+   * @param {E} event
+   * @param {(payload: import('./types.js').CacheEventMap[E]) => unknown} listener
    * @returns {() => void} unsubscribe
+   */
+  /**
+   * Subscribe to every event: the listener gets (eventName, payload).
+   *   Cache.on('*', (event, payload) => metrics.increment(`cache.${event}`))
+   * @overload
+   * @param {'*'} event
+   * @param {(...args: import('./types.js').CacheEventArgs) => unknown} listener
+   * @returns {() => void} unsubscribe
+   */
+  /**
+   * @param {string} event
+   * @param {Function} listener
+   * @returns {() => void}
    */
   on(event, listener) {
     if (!this.#listeners.has(event)) this.#listeners.set(event, new Set());
@@ -178,11 +194,25 @@ export class CacheManager {
   // ---------------------------------------------------------------- global API
 
   /**
-   * Read a value.
-   * @template T
+   * Read a value (a cached null is returned as null). On a miss: undefined.
+   * Name the type you expect: `await Cache.get<Course>('course:101')`.
+   * @template [T=unknown]
+   * @overload
    * @param {string} key
-   * @param {T} [defaultValue]  returned on a miss (default undefined)
-   * @returns {Promise<unknown | T>} the cached value (a cached null is returned as null), or defaultValue
+   * @returns {Promise<T | undefined>}
+   */
+  /**
+   * Read a value (a cached null is returned as null). On a miss: defaultValue.
+   * @template T
+   * @overload
+   * @param {string} key
+   * @param {T} defaultValue
+   * @returns {Promise<T>}
+   */
+  /**
+   * @param {string} key
+   * @param {unknown} [defaultValue]
+   * @returns {Promise<unknown>}
    */
   async get(key, defaultValue = undefined) {
     return this.#get(GLOBAL_SCOPE, GLOBAL_SCOPE.key(key), defaultValue);
@@ -230,7 +260,7 @@ export class CacheManager {
    * @param {number|null|undefined} ttl  seconds; null/undefined = CACHE_DEFAULT_TTL
    * @param {() => T | Promise<T>} callback  must be idempotent: locks reduce duplicate runs, they cannot prevent them
    * @param {{ requireLock?: boolean }} [options]  requireLock: never run the callback without the lock, even under fail-open
-   * @returns {Promise<unknown>}
+   * @returns {Promise<T>} the value as a cache hit returns it: JSON rules apply, so a Date comes back as a string
    * @throws {LockTimeoutError} when another process held the lock past lockTimeout and no stale copy was usable
    */
   async remember(key, ttl, callback, options = {}) {

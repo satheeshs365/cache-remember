@@ -28,3 +28,13 @@ export {
   CacheValidationError,
 } from './errors/CacheError.js';
 export { LockTimeoutError } from './errors/LockTimeoutError.js';
+
+// Types only (no runtime values), for TypeScript users:
+//   import type { CacheConfig, CacheEventMap } from 'cache-remember';
+/** @typedef {import('./config.js').CacheConfig} CacheConfig */
+/** @typedef {import('./config.js').RedisOptions} RedisOptions */
+/** @typedef {import('./config.js').Logger} Logger */
+/** @typedef {import('./types.js').TenantId} TenantId */
+/** @typedef {import('./types.js').CacheEventMap} CacheEventMap */
+/** @typedef {import('./types.js').CacheEventName} CacheEventName */
+/** @typedef {import('./types.js').CacheEventArgs} CacheEventArgs */

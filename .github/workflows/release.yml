@@ -94,6 +94,14 @@ jobs:
 
       - run: npm ci
 
+      # npm publish builds types/ through the prepack script. Refuse to publish
+      # a package without them, since TypeScript services need them to compile.
+      - name: Check the package ships type definitions
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e "const f=require('./pack.json')[0].files.map(x=>x.path); if(!f.includes('types/index.d.ts')){console.error('types/index.d.ts missing from the package');process.exit(1)}"
+          rm pack.json
+
       # Authenticates through npm trusted publishing (configured on npmjs.com
       # for this repository, workflow release.yml, environment npm): no token.
       # Pre-releases (1.2.0-beta.1) go to the "next" dist-tag.
