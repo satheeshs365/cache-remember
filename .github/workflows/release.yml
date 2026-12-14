@@ -31,9 +31,21 @@ jobs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
+      # Optional GitHub App token. Release pull requests opened with the
+      # built-in GITHUB_TOKEN do not trigger CI, so their required checks never
+      # report. With an App configured (variable RELEASE_APP_ID and secret
+      # RELEASE_APP_PRIVATE_KEY), CI runs on them like on any pull request.
+      - uses: actions/create-github-app-token@v2
+        id: app-token
+        if: vars.RELEASE_APP_ID != ''
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+
       - uses: googleapis/release-please-action@v4
         id: release
         with:
+          token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 

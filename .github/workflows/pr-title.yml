@@ -1,0 +1,36 @@
+name: PR title
+
+# Pull requests are squash-merged, so the title becomes the commit message that
+# release-please reads. This check makes sure it is a Conventional Commit.
+# It only reads the title (no checkout), so it is safe for pull requests from forks.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  conventional-title:
+    name: Conventional PR title
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            perf
+            refactor
+            docs
+            test
+            build
+            ci
+            chore
+            revert
+          requireScope: false
+          # "feat: Add X" and "feat: add X" are both fine; only the type matters.
+          subjectPattern: ^.+$
