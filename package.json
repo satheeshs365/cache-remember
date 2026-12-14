@@ -1,6 +1,6 @@
 {
   "name": "cache-remember",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Redis cache for Node.js inspired by Laravel: remember() with stampede protection, cache tags, failure policies. Built on node-redis for AWS ElastiCache.",
   "type": "module",
   "main": "./src/index.js",
